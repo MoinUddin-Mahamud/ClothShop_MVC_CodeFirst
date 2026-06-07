@@ -1,0 +1,229 @@
+@using MVC_CodeFirst.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Log in";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .login-page {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+
+    .login-wrapper {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .login-brand {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-brand .brand-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        box-shadow: 0 8px 24px rgba(27, 94, 32, 0.3);
+    }
+
+    .login-brand .brand-icon i {
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .login-brand h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.25rem;
+        border: none;
+    }
+
+    .login-brand p {
+        color: #6b7280;
+        font-size: 0.95rem;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f3f4f6;
+    }
+
+    .login-card .form-label {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #374151;
+        margin-bottom: 0.4rem;
+    }
+
+    .login-card .form-control {
+        border-radius: 10px !important;
+        padding: 0.8rem 1rem !important;
+        border: 1.5px solid #e5e7eb !important;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+
+    .login-card .form-control:focus {
+        border-color: #1b5e20 !important;
+        box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.08) !important;
+    }
+
+    .login-card .input-icon-group {
+        position: relative;
+    }
+
+    .login-card .input-icon-group i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 0.95rem;
+        z-index: 2;
+    }
+
+    .login-card .input-icon-group .form-control {
+        padding-left: 2.75rem !important;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 0.85rem !important;
+        border-radius: 10px;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        background: linear-gradient(135deg, #1b5e20, #0d3818) !important;
+        border: none !important;
+        color: white !important;
+        box-shadow: 0 4px 14px rgba(27, 94, 32, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .login-btn:hover {
+        background: linear-gradient(135deg, #0d3818, #0a2511) !important;
+        box-shadow: 0 6px 20px rgba(27, 94, 32, 0.4);
+        transform: translateY(-1px);
+    }
+
+    .login-divider {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0;
+        color: #9ca3af;
+        font-size: 0.85rem;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e5e7eb;
+    }
+
+    .login-divider span {
+        padding: 0 1rem;
+    }
+
+    .register-link {
+        text-align: center;
+    }
+
+    .register-link a {
+        color: #1b5e20 !important;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+
+    .register-link a:hover {
+        color: #0d3818 !important;
+        text-decoration: underline !important;
+    }
+
+    .remember-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+</style>
+
+<div class="login-page">
+    <div class="login-wrapper">
+        <!-- Brand Header -->
+        <div class="login-brand">
+            <div class="brand-icon">
+                <i class="fas fa-shirt"></i>
+            </div>
+            <h2>Welcome back</h2>
+            <p>Sign in to your ClothShop account</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <section id="loginForm">
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        <div class="input-icon-group">
+                            <i class="fas fa-envelope"></i>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "you@example.com" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                        <div class="input-icon-group">
+                            <i class="fas fa-lock"></i>
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter your password" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="remember-row mb-4">
+                        <div class="form-check">
+                            @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input" })
+                            @Html.LabelFor(m => m.RememberMe, new { @class = "form-check-label" })
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+
+                    <div class="login-divider">
+                        <span>or</span>
+                    </div>
+
+                    <div class="register-link">
+                        <p style="margin: 0; color: #6b7280;">Don't have an account? <a href="@Url.Action("Register", "Account")">Create one now</a></p>
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

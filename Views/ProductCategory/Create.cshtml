@@ -1,0 +1,46 @@
+@model MVC_CodeFirst.Models.ViewModels.ProductCategoryViewModel
+
+@{
+    ViewBag.Title = "Create Product Category";
+}
+
+<div class="container mt-4">
+    <div class="card form-container mx-auto" style="max-width: 800px;">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Create Product Category</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Create", "ProductCategory", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(model => model.CategoryName, new { @class = "form-label" })
+                        @Html.EditorFor(model => model.CategoryName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.CategoryName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-4">
+                        @Html.LabelFor(model => model.CategoryDescription, new { @class = "form-label" })
+                        @Html.TextAreaFor(model => model.CategoryDescription, new { @class = "form-control", rows = 4 })
+                        @Html.ValidationMessageFor(model => model.CategoryDescription, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mb-0 text-end">
+                        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary me-2" })
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

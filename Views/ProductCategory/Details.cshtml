@@ -1,0 +1,29 @@
+@model MVC_CodeFirst.Models.ProductCategory
+
+@{
+    ViewBag.Title = "Category Details";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-tags"></i> Category Details</h2>
+    <hr />
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.CategoryName</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Category Name</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CategoryName)</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CategoryDescription)</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-end">
+            <a href="@Url.Action("Edit", "ProductCategory", new { id = Model.ProductCategoryId })" class="btn btn-warning me-2"><i class="fas fa-edit"></i> Edit</a>
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

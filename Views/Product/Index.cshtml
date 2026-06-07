@@ -1,0 +1,88 @@
+@model IEnumerable<MVC_CodeFirst.Models.ViewModels.ProductViewModel>
+
+@{
+    ViewBag.Title = "Products";
+}
+
+<div class="container mt-4">
+    <h2>Products</h2>
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            @Html.ActionLink("Create New Product", "Create", null, new { @class = "btn btn-primary" })
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="card mb-4">
+        <div class="card-body">
+            @using (Html.BeginForm("Index", "Product", FormMethod.Get, new { @class = "form-inline" }))
+            {
+                <div class="form-row w-100">
+                    <div class="col-md-4 mb-2">
+                        <label class="sr-only">Category</label>
+                        @Html.DropDownList("categoryId",
+                            ViewBag.Categories as SelectList,
+                            "-- All Categories --",
+                            new { @class = "form-control w-100" })
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <label class="sr-only">Product Name</label>
+                        @Html.TextBox("searchName",
+                            ViewBag.SearchName as string,
+                            new { @class = "form-control w-100", placeholder = "Search by product name..." })
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <button type="submit" class="btn btn-primary mr-2">
+                             Search
+                        </button>
+                        <a href="@Url.Action("Index", "Product")" class="btn btn-secondary">
+                            Clear
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    @Html.Partial("_ProductCard", item)
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i> No products found matching your search criteria.
+        </div>
+    }
+</div>
+
+@section Scripts {
+}

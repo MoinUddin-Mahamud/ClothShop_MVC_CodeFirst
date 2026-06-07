@@ -1,0 +1,629 @@
+﻿/* ============================================
+   CLOTHSHOP - Professional Styling
+   ============================================ */
+
+:root {
+    --primary-color: #1b5e20;
+    --primary-dark: #0d3818;
+    --secondary-color: #2e7d32;
+    --accent-color: #f59e0b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --border-light: #e5e7eb;
+    --hover-bg: #f3f4f6;
+}
+
+/* ============== GENERAL STYLES ============== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    min-height: 100vh;
+    text-decoration: none !important;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+    text-decoration: none !important;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+.body-content {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Override Bootstrap width constraints */
+input, select, textarea, .form-control, .form-select {
+    max-width: none !important;
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+    text-decoration-skip: none !important;
+    -webkit-text-decoration-skip: none !important;
+}
+
+/* Global remove all wavy patterns and animations */
+* {
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+}
+
+*:focus {
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+    outline: none !important;
+}
+
+/* Disable animations on select, input, and form elements */
+select, input, textarea, .form-control, .form-select,
+select:focus, input:focus, textarea:focus, .form-control:focus, .form-select:focus {
+    transition: none !important;
+    animation: none !important;
+    -webkit-transition: none !important;
+    -webkit-animation: none !important;
+    -moz-transition: none !important;
+    -moz-animation: none !important;
+}
+
+/* Remove all wavy underlines and dotted decorations */
+abbr, abbr[title], abbr[data-original-title],
+input[spellcheck], textarea[spellcheck], select[spellcheck] {
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+    border-bottom: none !important;
+    -webkit-text-decoration-skip-ink: none !important;
+    text-decoration-skip-ink: none !important;
+}
+
+/* Override browser defaults for select elements */
+select {
+    text-decoration: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Remove invalid pseudo-element styling */
+::-webkit-validation-bubble,
+::-webkit-validation-bubble-message {
+    display: none !important;
+}
+
+/* Suppress all validation visual indicators */
+input:invalid,
+textarea:invalid,
+select:invalid {
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: var(--border-light) !important;
+}
+
+/* ============== HEADINGS ============== */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* ============== FORMS ============== */
+
+.form-group {
+    margin-bottom: 1.5rem;
+    width: 100%;
+    overflow: visible !important;
+    z-index: auto !important;
+}
+
+.control-label, .form-label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: block;
+    white-space: normal;
+    overflow: visible;
+    word-wrap: break-word;
+    line-height: 1.4;
+    min-height: auto;
+    width: 100%;
+    text-overflow: clip !important;
+    text-decoration: none !important;
+}
+
+.form-control, .form-select, input[type="text"], input[type="email"], 
+input[type="password"], input[type="number"], input[type="tel"], 
+input[type="date"], input[type="datetime-local"], textarea, select {
+    background-color: white !important;
+    border: 1.5px solid var(--border-light) !important;
+    color: var(--text-dark) !important;
+    border-radius: 8px;
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem;
+    transition: none !important;
+    animation: none !important;
+    font-family: inherit;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-decoration: none !important;
+}
+
+.form-control::placeholder, input::placeholder {
+    color: var(--text-light);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: white !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: none !important;
+}
+
+.form-control:disabled, .form-select:disabled {
+    background-color: var(--hover-bg) !important;
+    color: var(--text-light);
+    cursor: not-allowed;
+}
+
+/* ============== BUTTONS ============== */
+
+.btn {
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(20, 184, 166, 0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #0f766e);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-color), #dc2626);
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+.btn-secondary {
+    background: var(--text-light);
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(107, 114, 128, 0.25);
+}
+
+.btn-secondary:hover {
+    background: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.35);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: var(--primary-color) !important;
+    border: 2px solid var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white !important;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* ============== TABLES ============== */
+
+.table {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-light);
+    margin-bottom: 2rem;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white !important;
+    font-weight: 600;
+    border: none;
+    padding: 1rem !important;
+    text-align: left;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+.table td {
+    padding: 1rem !important;
+    color: var(--text-dark);
+    border: none;
+    vertical-align: middle;
+}
+
+.table tbody td:last-child {
+    white-space: nowrap;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(20, 184, 166, 0.02);
+}
+
+/* ============== CARDS & CONTAINERS ============== */
+
+.card, .form-container {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+    padding: 2rem;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px 12px 0 0;
+    padding: 1.5rem 2rem;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* ============== ALERTS & MESSAGES ============== */
+
+.alert {
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #047857;
+    border-left: 4px solid #10b981;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-left: 4px solid #ef4444;
+}
+
+.alert-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-left: 4px solid #f59e0b;
+}
+
+.alert-info {
+    background: #cffafe;
+    color: #0e7490;
+    border-left: 4px solid #06b6d4;
+}
+
+.alert-dismiss {
+    float: right;
+    cursor: pointer;
+}
+
+/* ============== TYPOGRAPHY ============== */
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-secondary {
+    color: var(--secondary-color) !important;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+.text-success {
+    color: var(--success-color) !important;
+}
+
+.text-warning {
+    color: var(--warning-color) !important;
+}
+
+.text-muted {
+    color: var(--text-light) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============== UTILITIES ============== */
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: 0.5rem !important; }
+.mt-2 { margin-top: 1rem !important; }
+.mt-3 { margin-top: 1.5rem !important; }
+.mt-4 { margin-top: 2rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.5rem !important; }
+.mb-2 { margin-bottom: 1rem !important; }
+.mb-3 { margin-bottom: 1.5rem !important; }
+.mb-4 { margin-bottom: 2rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+
+.p-0 { padding: 0 !important; }
+.p-1 { padding: 0.5rem !important; }
+.p-2 { padding: 1rem !important; }
+.p-3 { padding: 1.5rem !important; }
+.p-4 { padding: 2rem !important; }
+.p-5 { padding: 3rem !important; }
+
+/* ============== RESPONSIVE ============== */
+
+@media (max-width: 768px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .card, .form-container {
+        padding: 1.5rem;
+    }
+
+    .table td {
+        padding: 0.75rem 0.5rem !important;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============== DROPDOWN LIST STYLING ============== */
+
+select.form-control,
+select.form-select,
+select {
+    appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%2314b8a6' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 1rem center !important;
+    background-size: 1rem !important;
+    padding-right: 2.5rem !important;
+    color: var(--text-dark) !important;
+    background-color: white !important;
+    height: auto !important;
+    min-height: 40px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-decoration: none !important;
+    border: 1.5px solid var(--border-light) !important;
+    transition: none !important;
+    animation: none !important;
+    -webkit-transition: none !important;
+    -webkit-animation: none !important;
+    -moz-transition: none !important;
+    -moz-animation: none !important;
+}
+
+select.form-control option,
+select.form-select option,
+select option {
+    background-color: white !important;
+    color: var(--text-dark) !important;
+    padding: 0.75rem !important;
+    margin: 0.25rem 0 !important;
+    line-height: 1.5 !important;
+    word-wrap: break-word !important;
+    white-space: normal !important;
+    text-decoration: none !important;
+}
+
+select.form-control option:checked,
+select.form-select option:checked,
+select option:checked {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+select.form-control:focus,
+select.form-select:focus,
+select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%230d9488' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3e%3c/svg%3e") !important;
+    color: var(--text-dark) !important;
+    background-color: white !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    outline: none !important;
+    transition: none !important;
+    animation: none !important;
+    -webkit-transition: none !important;
+    -webkit-animation: none !important;
+}
+
+/* Ensure select is always visible and not clipped */
+select {
+    clip-path: none !important;
+    visibility: visible !important;
+    display: block !important;
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+}
+
+/* Remove wavy underlines and decorations */
+input, select, textarea, .form-control, .form-select {
+    -webkit-text-decoration-skip: none !important;
+    text-decoration-skip: none !important;
+    text-decoration: none !important;
+}
+
+/* Bootstrap select override */
+.form-group select,
+select.selectpicker {
+    width: 100% !important;
+    max-width: 100% !important;
+    color: var(--text-dark) !important;
+}
+
+/* ============== CUSTOM CLASSES ==============
+
+.badge-primary {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.badge-success {
+    background: var(--success-color);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.divider {
+    border-top: 2px solid var(--border-light);
+    margin: 2rem 0;
+}
+
+.section-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    color: white;
+    border: none;
+}
+
+/* ============== PRINT STYLES ============== */
+
+@media print {
+    .navbar-header, .app-footer, .btn-group {
+        display: none !important;
+    }
+
+    .card, .form-container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+

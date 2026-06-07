@@ -1,0 +1,64 @@
+@model MVC_CodeFirst.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<div class="container mt-4">
+    <h2><i class="fas fa-box"></i> Product Details</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    @if (!string.IsNullOrEmpty(Model.ProductImage))
+                    {
+                        <img src="@Url.Content("~/Images/" + Model.ProductImage)" alt="@Model.ProductName" class="img-fluid rounded" style="max-height: 250px;" />
+                    }
+                    else
+                    {
+                        <div class="p-5 bg-light rounded d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <span class="text-muted"><i class="fas fa-image fa-3x mb-2 d-block"></i> No Image Available</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">@Model.ProductName</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Category</dt>
+                        <dd class="col-sm-9">@(Model.ProductCategory != null ? Model.ProductCategory.CategoryName : "N/A")</dd>
+
+                        <dt class="col-sm-3">Unit</dt>
+                        <dd class="col-sm-9">@Model.Unit</dd>
+
+                        <dt class="col-sm-3">Unit Price</dt>
+                        <dd class="col-sm-9"><span class="badge bg-success">@Model.UnitPrice.ToString("C")</span></dd>
+
+                        <dt class="col-sm-3">Available Qty</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.AvailableQuantity <= 5)
+                            {
+                                <span class="badge bg-danger">@Model.AvailableQuantity</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">@Model.AvailableQuantity</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer text-end">
+                    <a href="@Url.Action("Edit", "Product", new { id = Model.ProductId })" class="btn btn-warning me-2"><i class="fas fa-edit"></i> Edit</a>
+                    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,149 @@
+@{
+    ViewBag.Title = "Contact Us";
+}
+
+<style>
+    .contact-hero {
+        background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+        color: white;
+        padding: 3rem 2.5rem;
+        border-radius: 16px;
+        margin-bottom: 2.5rem;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(27, 94, 32, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-hero::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -15%;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-hero h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        border: none;
+        color: white;
+        position: relative;
+    }
+
+    .contact-hero p {
+        font-size: 1.05rem;
+        opacity: 0.9;
+        position: relative;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .contact-card {
+        background: white;
+        border-radius: 14px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid #f3f4f6;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+    }
+
+    .contact-icon i {
+        font-size: 1.4rem;
+        color: white;
+    }
+
+    .contact-icon.green { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+    .contact-icon.blue { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+    .contact-icon.orange { background: linear-gradient(135deg, #b45309, #f59e0b); }
+
+    .contact-card h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0 0 0.5rem;
+        border: none;
+    }
+
+    .contact-card p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin: 0 0 0.25rem;
+        line-height: 1.6;
+    }
+
+    .contact-card a {
+        color: #1b5e20 !important;
+        font-weight: 600;
+        text-decoration: none !important;
+    }
+
+    .contact-card a:hover {
+        color: #0d3818 !important;
+        text-decoration: underline !important;
+    }
+
+    @@media (max-width: 768px) {
+        .contact-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="contact-hero">
+    <h2><i class="fas fa-headset"></i> Contact Us</h2>
+    <p>We'd love to hear from you. Get in touch with our team.</p>
+</div>
+
+<div class="contact-grid">
+    <div class="contact-card">
+        <div class="contact-icon green">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h4>Our Office</h4>
+        <p><strong>ClothShop Headquarters</strong></p>
+        <p>123 Fashion Avenue</p>
+        <p>Dhaka, Bangladesh</p>
+    </div>
+
+    <div class="contact-card">
+        <div class="contact-icon blue">
+            <i class="fas fa-phone-alt"></i>
+        </div>
+        <h4>Call Us</h4>
+        <p>For sales & support</p>
+        <p><a href="tel:01680232852">01680232852</a></p>
+        <p style="font-size: 0.8rem; color: #9ca3af; margin-top: 0.5rem;">Mon - Sat, 9am - 6pm</p>
+    </div>
+
+    <div class="contact-card">
+        <div class="contact-icon orange">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <h4>Email</h4>
+        <p><strong>Support:</strong> <a href="mailto:support@clothshop.com">support@clothshop.com</a></p>
+        <p><strong>Sales:</strong> <a href="mailto:sales@clothshop.com">sales@clothshop.com</a></p>
+    </div>
+</div>

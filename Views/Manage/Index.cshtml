@@ -1,0 +1,41 @@
+@model MVC_CodeFirst.Models.IndexViewModel
+@{
+    ViewBag.Title = "Manage Account";
+}
+
+<div class="container mt-4">
+    <div class="card form-container mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-user-cog"></i> Manage Account</h4>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.StatusMessage != null)
+            {
+                <p class="text-success">@ViewBag.StatusMessage</p>
+            }
+            
+            <h5 class="mb-3">Change your account settings</h5>
+            <hr />
+            
+            <dl class="row mb-0">
+                <dt class="col-sm-4 align-self-center">Password:</dt>
+                <dd class="col-sm-8">
+                    @if (Model.HasPassword)
+                    {
+                        <a href="@Url.Action("ChangePassword")" class="btn btn-sm btn-outline-primary"><i class="fas fa-key"></i> Change Password</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("SetPassword")" class="btn btn-sm btn-outline-primary"><i class="fas fa-plus"></i> Create Password</a>
+                    }
+                </dd>
+
+                <dt class="col-sm-4 mt-3 align-self-center">External Logins:</dt>
+                <dd class="col-sm-8 mt-3">
+                    <span class="badge bg-secondary me-2 align-middle" style="padding: 0.5rem 0.75rem;">@Model.Logins.Count</span>
+                    <a href="@Url.Action("ManageLogins")" class="btn btn-sm btn-outline-primary"><i class="fas fa-shield-alt"></i> Manage Logins</a>
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div>
